@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "author": "Diego A",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": -300.32, "left": 4.8, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 50.7, "left": -12.2, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 201.9,
+      "left": 13.8,
+      "attrs": { "humidity": "44", "temperature": "19.9" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 416, "left": -56.8, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 413, "left": 422.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 380.4,
+      "left": 752.6,
+      "attrs": { "color": "red" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 199.6, "left": 393.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 21.6,
+      "left": 443.4,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 649.6,
+      "left": -176.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 668.6,
+      "left": 489.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 659,
+      "left": 316.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 678.2,
+      "left": 681.6,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd2",
+      "top": 371.2,
+      "left": 1061.6,
+      "attrs": { "pins": "i2c", "i2c-address": "0x28" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 291.95,
+      "left": 873.6,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.1", "gas1:GND", "black", [ "h57.11", "v240.8" ] ],
+    [ "esp:VIN", "gas1:VCC", "red", [ "h182.4", "v240.9" ] ],
+    [ "esp:D34", "gas1:AOUT", "green", [] ],
+    [ "esp:D35", "gas1:DOUT", "yellow", [ "h134.4", "v317.1" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h-163.69", "v489.6", "h115.2" ] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h-192.49", "v460.8" ] ],
+    [ "esp:D4", "dht1:SDA", "green", [ "h95.51", "v537.6", "h-163.3" ] ],
+    [ "esp:GND.1", "ldr1:GND", "black", [ "h124.31", "v595.6" ] ],
+    [ "esp:3V3", "ldr1:VCC", "red", [ "h105.11", "v576" ] ],
+    [ "esp:D32", "ldr1:AO", "green", [ "h172.8", "v691.9" ] ],
+    [ "esp:GND.2", "relay1:GND", "black", [ "h316.8", "v595.6" ] ],
+    [ "esp:VIN", "relay1:VCC", "red", [ "h259.2", "v576" ] ],
+    [ "esp:D5", "relay1:IN", "blue", [ "h258.71", "v662.6" ] ],
+    [ "esp:VIN", "relay1:COM", "red", [ "h691.2", "v587" ] ],
+    [ "relay1:NO", "r1:1", "red", [ "h337.2", "v-155.4" ] ],
+    [ "r1:2", "led1:A", "red", [ "h8.4", "v57.6", "v67.2" ] ],
+    [ "esp:GND.2", "led1:C", "black", [ "h844.8", "v595.2", "h-86.8" ] ],
+    [ "esp:GND.2", "servo1:GND", "black", [ "h374.4", "v403.2" ] ],
+    [ "esp:VIN", "servo1:V+", "red", [ "h336", "v403.1" ] ],
+    [ "esp:D18", "servo1:PWM", "orange", [ "h268.31", "v489.4" ] ],
+    [ "esp:GND.1", "bz1:1", "black", [ "h316.31", "v259.2" ] ],
+    [ "esp:D19", "bz1:2", "purple", [ "h431.51", "v336" ] ],
+    [ "esp:GND.2", "lcd1:GND", "black", [ "h-230.4", "v835.2" ] ],
+    [ "esp:VIN", "lcd1:VCC", "red", [ "h-307.2", "v835.1" ] ],
+    [ "esp:D21", "lcd1:SDA", "cyan", [ "h-365.29", "v940.6" ] ],
+    [ "esp:D22", "lcd1:SCL", "purple", [ "h-422.89", "v978.9" ] ],
+    [ "esp:GND.2", "lcd2:GND", "black", [ "h1036.8", "v556.8" ] ],
+    [ "esp:VIN", "lcd2:VCC", "red", [ "h1017.6", "v556.7" ] ],
+    [ "esp:D21", "lcd2:SDA", "cyan", [ "h892.31", "v662.2" ] ],
+    [ "esp:D22", "lcd2:SCL", "purple", [ "h863.51", "v700.5" ] ],
+    [ "esp:GND.1", "btn1:2.l", "black", [] ],
+    [ "esp:D25", "btn1:1.l", "gray", [ "h441.6", "v892.8" ] ],
+    [ "esp:GND.1", "btn2:2.l", "black", [] ],
+    [ "esp:D26", "btn2:1.l", "gray", [ "h278.4", "v873.6" ] ],
+    [ "esp:GND.1", "btn3:2.l", "black", [] ],
+    [ "esp:D27", "btn3:1.l", "gray", [ "h633.6", "v883.2" ] ]
+  ],
+  "dependencies": {}
+}
